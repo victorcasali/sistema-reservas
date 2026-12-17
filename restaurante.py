@@ -75,7 +75,6 @@ class Restaurante:
             return True
 
     def reserva_do_dia(self,data):# Cria o méto-do reserva_do_dia (Filtra e retorna as reservas de uma data específica).
-        # TODO: ordenar as reservas do dia por horário
         data=datetime.strptime(data,"%d/%m/%Y").date()
         reservas_do_dia=[]
         for reserva in self.reservas:
@@ -87,3 +86,26 @@ class Restaurante:
         )
 
         return reserva_ordenada
+
+    def listar_reserva(self):
+        if not self.reservas:
+            print("A lista de reservas esta vazia.")
+            return
+        for reserva in self.reservas:
+            reserva.mostrar_reserva()
+            print("-"*20)
+
+    def listar_clientes(self):
+        if not self.clientes:
+            print("A lista de clientes esta vazia")
+            return
+        for cliente in self.clientes:
+            cliente.mostrar_cliente()
+            print("-"*20)
+
+    def buscar_cliente(self,numero):
+        for cliente in self.clientes:
+            if numero == cliente.telefone:
+                return cliente
+        return None
+    def consultar_mesas_disponiveis:
