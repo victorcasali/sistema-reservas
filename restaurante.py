@@ -74,11 +74,16 @@ class Restaurante:
             self.reservas.remove(reserva)
             return True
 
-    def reserva_do_dia(self,data):
+    def reserva_do_dia(self,data):# Cria o méto-do reserva_do_dia (Filtra e retorna as reservas de uma data específica).
+        # TODO: ordenar as reservas do dia por horário
         data=datetime.strptime(data,"%d/%m/%Y").date()
         reservas_do_dia=[]
+        for reserva in self.reservas:
+            if reserva.data == data:
+                reservas_do_dia.append(reserva)
 
-        for reser in self.reservas:
-            if reser.data == data:
-                reservas_do_dia.append(reser)
-        return reservas_do_dia
+        reserva_ordenada=sorted(
+            reservas_do_dia,key=lambda reserva: reserva.horario
+        )
+
+        return reserva_ordenada
